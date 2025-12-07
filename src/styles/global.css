@@ -1,0 +1,412 @@
+:root {
+    /* Paleta Monocromática Rosa */
+    --pink-50: #fff0f5; /* Lavanda suave */
+    --pink-100: #fce7f3;
+    --pink-200: #fbcfe8;
+    --pink-300: #f9a8d4;
+    --pink-400: #f472b6;
+    --pink-500: #ec4899; /* Rosa vibrante */
+    --pink-600: #db2777;
+    --pink-700: #be185d;
+    --pink-800: #9d174d;
+    --pink-900: #831843; /* Rosa oscuro elegante para texto */
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: rgba(236, 72, 153, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--pink-900);
+    background-color: var(--pink-50);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Elementos Artísticos de Fondo (Blobs) --- */
+.background-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.blob {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    filter: blur(80px);
+    z-index: -2;
+    opacity: 0.6;
+    animation: float 10s infinite alternate;
+}
+.blob-1 {
+    top: -100px;
+    left: -100px;
+    background: var(--pink-300);
+}
+.blob-2 {
+    bottom: -100px;
+    right: -100px;
+    background: var(--pink-200);
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(50px, 50px) rotate(10deg); }
+}
+
+/* --- Tipografía --- */
+h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--pink-800);
+}
+
+.lead {
+    font-weight: 300;
+    color: var(--pink-700);
+}
+
+.text-gradient {
+    background: linear-gradient(120deg, var(--pink-700), var(--pink-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+}
+
+/* --- Navbar --- */
+.navbar {
+    transition: all 0.4s ease;
+    padding: 1.5rem 0;
+    background: transparent;
+}
+.navbar.scrolled {
+    background: rgba(255, 240, 245, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(131, 24, 67, 0.1);
+    padding: 0.8rem 0;
+}
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: rgba(255, 184, 255, 0.88) !important;
+}
+.nav-link {
+    color: rgba(255, 184, 255, 0.88)  !important;
+    font-weight: 600;
+    margin-left: 1.5rem;
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--pink-500);
+    transition: width 0.3s;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+.navbar-toggler { border-color: var(--pink-300); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(190, 24, 93, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+/* --- Botones --- */
+.btn-cta {
+    background: linear-gradient(45deg, var(--pink-600), var(--pink-400));
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px var(--glass-shadow);
+    display: inline-block;
+}
+.btn-cta {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+    color: white;
+}
+
+.btn-secondary-custom {
+    background: white;
+    color: var(--pink-600);
+    border: 2px solid var(--pink-200);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+}
+.btn-secondary-custom:hover {
+    background: var(--pink-50);
+    border-color: var(--pink-400);
+    color: var(--pink-800);
+}
+
+/* --- Secciones Generales --- */
+section {
+    padding: 5rem 0;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--pink-400);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 90vh;
+    padding-top: 80px;
+    position: relative; 
+    z-index: 1; 
+}
+.hero .badge {
+    /* Mantenerlo claro para que contraste */
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+/* Hacer el texto principal CLARO/BLANCO */
+.hero h1, .hero p, .hero .lead {
+    color: white !important; 
+}
+
+/* Ajustar el gradiente del H1 a colores BLANCOS/CLAROS */
+.hero .text-gradient {
+    background: linear-gradient(120deg, white, var(--pink-100));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+}
+
+/* --- Estilos para Video de Fondo del Hero --- */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+    z-index: -10; /* Envía el contenedor del video detrás del contenido */
+}
+
+.video-background video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Asegura que el video cubra todo el área sin distorsión */
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(106, 18, 53, 0.73); 
+    z-index: 0; 
+}
+
+/* --- Cards & Glassmorphism --- */
+.about-card, .vision-card, .value-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 2.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 10px 30px -10px rgba(157, 23, 77, 0.1);
+    height: 100%;
+}
+.about-card:hover, .vision-card:hover, .value-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.25);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Iconos --- */
+.about-icon, .vision-icon, .value-item i, .icon-circle i {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--pink-600), var(--pink-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* --- Estilos Específicos: About --- */
+.about-card .decorative-circle {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: var(--pink-200);
+    border-radius: 50%;
+    opacity: 0.5;
+    z-index: -1;
+}
+.about-card .quote-box {
+    background-color: var(--pink-100);
+    color: var(--pink-800);
+    border-left: 5px solid var(--pink-500);
+}
+.about-card .divider {
+    width: 100px;
+    border-top: 3px solid var(--pink-300);
+    opacity: 0.5;
+}
+
+/* --- Estilos Específicos: Vision --- */
+.vision-card.highlight-card {
+    border: 2px solid var(--pink-200);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Estilos Específicos: Values --- */
+.differentiation-box {
+    background: linear-gradient(135deg, var(--pink-100), white);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(131, 24, 67, 0.05);
+    border: 1px solid white;
+}
+
+/* --- Estilos Específicos: Target --- */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--pink-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+.icon-circle i {
+    font-size: 2rem;
+    margin-bottom: 0;
+}
+
+/* --- Estilos Específicos: CTA --- */
+.cta-box {
+    background: linear-gradient(135deg, var(--pink-700), var(--pink-500));
+    padding: 5rem 2rem;
+    border-radius: 40px;
+    box-shadow: 0 20px 50px rgba(190, 24, 93, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+.cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23ffffff" fill-opacity="0.05" fill-rule="evenodd"%3E%3Ccircle cx="3" cy="3" r="3"/%3E%3Ccircle cx="13" cy="13" r="3"/%3E%3C/g%3E%3C/svg%3E');
+}
+.btn-cta {
+    background: white;
+    color: var(--pink-700);
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.btn-cta:hover {
+    transform: scale(1.05);
+    color: var(--pink-900);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--pink-50);
+    border-top: 1px solid var(--pink-200);
+    padding: 3rem 0;
+    text-align: center;
+}
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin: 0 10px;
+    background: white;
+    color: var(--pink-600);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.social-icons a:hover {
+    background: var(--pink-500);
+    color: white;
+    transform: translateY(-3px);
+}
+.copyright {
+    color: var(--pink-800);
+    font-weight: 500;
+}
+
+/* --- Utilidades --- */
+.text-pink-500 { color: var(--pink-500) !important; }
+.text-pink-700 { color: var(--pink-700) !important; }
+.bg-light { background-color: white !important; }
+
+/* --- Animaciones --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
